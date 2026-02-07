@@ -5,7 +5,7 @@
 ### bluetooth_test.gd
 基本测试脚本，演示完整的蓝牙操作流程：
 - 扫描设备
-- 连接到 "Fantety11" 设备
+- 连接到 "GDBLE_Device" 设备
 - 订阅 fff1 特征的通知
 - 写入数据到 fff2 特征
 
@@ -22,7 +22,7 @@
 
 确保你的设备：
 - 已开启蓝牙
-- 设备名称为 "Fantety11"（或修改脚本中的目标设备名）
+- 设备名称为 "GDBLE_Device"（或修改脚本中的目标设备名）
 - 包含 fff0 服务及其特征：
   - fff1: 用于发送通知（设备 → Godot）
   - fff2: 用于接收数据（Godot → 设备）
@@ -43,12 +43,12 @@ Initializing Bluetooth adapter...
 
 === Starting BLE Device Scan ===
 ✓ Scan started
-  Device: Fantety11 (XX:XX:XX:XX:XX:XX) RSSI: -45 dBm
+  Device: GDBLE_Device (XX:XX:XX:XX:XX:XX) RSSI: -45 dBm
 ✓ Scan stopped
 
 === Scan Results ===
   Total devices found: 1
-  ✓ Found target device: Fantety11
+  ✓ Found target device: GDBLE_Device
 
 === Connecting to Device ===
   Address: XX:XX:XX:XX:XX:XX
@@ -58,7 +58,7 @@ Initializing Bluetooth adapter...
 ✓ Device connected successfully
 
 === Discovering Services ===
-  Device: Fantety11
+  Device: GDBLE_Device
   Address: XX:XX:XX:XX:XX:XX
   Connected: true
 
@@ -112,7 +112,7 @@ Initializing Bluetooth adapter...
 
 ```gdscript
 # 原代码
-if name == "Fantety11":
+if name == "GDBLE_Device":
 
 # 改为你的设备名
 if name == "YourDeviceName":

@@ -7,7 +7,7 @@ extends Node
 # 本脚本演示如何使用 GDBLE 插件进行蓝牙设备操作：
 # 1. 初始化蓝牙适配器
 # 2. 扫描附近的 BLE 设备
-# 3. 连接到目标设备（Fantety11）
+# 3. 连接到目标设备（GDBLE_Device）
 # 4. 发现设备的服务和特征
 # 5. 订阅 fff1 特征的通知（接收数据）
 # 6. 写入数据到 fff2 特征（发送数据）
@@ -29,7 +29,7 @@ func _ready():
 	print("This script will:")
 	print("  1. Initialize Bluetooth adapter")
 	print("  2. Scan for devices")
-	print("  3. Connect to 'Fantety11' device")
+	print("  3. Connect to 'GDBLE_Device' device")
 	print("  4. Subscribe to fff1 notifications")
 	print("  5. Write data to fff2 characteristic")
 	print()
@@ -133,9 +133,9 @@ func _on_scan_stopped():
 	var target_address = ""
 	for device in devices:
 		var name = device.get("name", "")
-		if name == "Fantety11":
+		if name == "GDBLE_Device":
 			target_address = device.get("address", "")
-			print("  ✓ Found target device: Fantety11")
+			print("  ✓ Found target device: GDBLE_Device")
 			break
 	
 	# 连接到目标设备

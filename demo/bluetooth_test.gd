@@ -122,16 +122,16 @@ func _on_scan_stopped():
 	var devices = bluetooth_manager.get_discovered_devices()
 	print("\nTotal devices discovered: ", devices.size())
 	
-	# 搜索并连接到"Fantety11"设备
+	# 搜索并连接到"GDBLE_Device"设备
 	var target_address = ""
 	for device in devices:
 		var name = device.get("name", "")
-		if name == "Fantety11":
+		if name == "GDBLE_Device":
 			target_address = device.get("address", "")
 			break
 	
 	if target_address != "":
-		print("Found target device: Fantety11 at ", target_address)
+		print("Found target device: GDBLE_Device at ", target_address)
 		connect_to_device(target_address)
 	elif devices.size() > 0 and connected_device == null:
 		# 如果没找到目标设备，连接到第一个设备

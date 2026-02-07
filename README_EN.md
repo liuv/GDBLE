@@ -4,10 +4,10 @@
 <img src="GodotBLEx229.png"/>
 </p>
 <p>
-    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/Fantety/GDBLE/release.yml">
-    <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/Fantety/GDBLE">
-    <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/Fantety/GDBLE">
-    <img alt="GitHub License" src="https://img.shields.io/github/license/Fantety/GDBLE">
+    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/liuv/GDBLE/release.yml">
+    <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/liuv/GDBLE">
+    <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/liuv/GDBLE">
+    <img alt="GitHub License" src="https://img.shields.io/github/license/liuv/GDBLE">
   </p>
   <p><i>A modern Bluetooth Low Energy (BLE) plugin for Godot 4</i></p>
   <p>
@@ -127,7 +127,11 @@ GDBLE is a Bluetooth Low Energy (BLE) plugin designed for Godot 4, built with Ru
 | -------- | ------ | ---------------- |
 | Windows  | ✅     | Windows 10+      |
 | macOS    | ✅     | macOS 10.15+     |
+| Android  | ✅     | Android 5.0+ (API 21+) |
+| iOS      | ✅     | iOS 13.0+        |
 | Linux    | 🚧     | In Development   |
+
+> ⚠️ **iOS Users**: iOS requires `Info.plist` permission descriptions. See below for details.
 
 ---
 
@@ -141,10 +145,11 @@ GDBLE is a Bluetooth Low Energy (BLE) plugin designed for Godot 4, built with Ru
 
 ### Method 2: Manual Installation
 
-1. Download the latest version from [Releases](https://github.com/Fantety/GodotBLE/releases)
+1. Download the latest version from [Releases](https://github.com/liuv/GDBLE/releases)
 2. Extract to your Godot project's `addons` folder
 3. Ensure the file structure is as follows:
 
+**Desktop (Windows/macOS)**:
 ```
 your_project/
 ├── addons/
@@ -152,6 +157,25 @@ your_project/
 │       ├── gdble.gdextension
 │       └── gdble.dll (Windows) or libgdble.dylib (macOS)
 ```
+
+**Mobile (Android/iOS)**:
+```
+your_project/
+├── addons/
+│   └── gdble/
+│       ├── gdble.gdextension
+│       ├── libgdble.so (Android ARM64/x86_64)
+│       └── libgdble.dylib (iOS ARM64)
+├── res/
+│   └── android/
+│       ├── AndroidManifest.xml
+│       └── gradle.properties
+```
+
+> ⚠️ **iOS Notes**: 
+> - After exporting to iOS, you must add the following keys to your `Info.plist` in Xcode:
+>   - `NSBluetoothAlwaysUsageDescription`: "We need Bluetooth to connect to your devices."
+>   - `NSBluetoothPeripheralUsageDescription`: "We need Bluetooth to connect to your devices."
 
 4. Restart Godot Editor
 
@@ -176,7 +200,26 @@ func _ready():
     bluetooth_manager.device_discovered.connect(_on_device_discovered)
     bluetooth_manager.scan_stopped.connect(_on_scan_stopped)
     
-    # 3. Initialize Bluetooth adapter
+    # 3. Android platform requires requesting permissions
+    if OS.get_name() == "Android":
+        _request_android_permissions()
+    else:
+        # 4. Initialize Bluetooth adapter
+        bluetooth_manager.initialize()
+
+func _request_android_permissions():
+    var permissions = [
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION"
+    ]
+    
+    for permission in permissions:
+        if not OS.request_permission(permission):
+            print("Permission denied: ", permission)
+            return
+    
+    await get_tree().create_timer(1.0).timeout
     bluetooth_manager.initialize()
 
 func _on_adapter_initialized(success: bool, error: String):
@@ -822,8 +865,8 @@ func _on_services_discovered(services: Array):
 
 Contributions, issue reports, and suggestions are welcome!
 
-- Report Issues: [GitHub Issues](https://github.com/Fantety/GodotBLE/issues)
-- Submit Code: [Pull Requests](https://github.com/Fantety/GodotBLE/pulls)
+- Report Issues: [GitHub Issues](https://github.com/liuv/GDBLE/issues)
+- Submit Code: [Pull Requests](https://github.com/liuv/GDBLE/pulls)
 
 ---
 
@@ -843,8 +886,8 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) file for 
 
 ## Contact
 
-- GitHub: [@Fantety](https://github.com/Fantety)
-- Project Homepage: [GodotBLE](https://github.com/Fantety/GodotBLE)
+- GitHub: [@linden](https://github.com/liuv)
+- Project Homepage: [GDBLE](https://github.com/liuv/GDBLE)
 
 ---
 

@@ -4,10 +4,10 @@
 <img src="GodotBLEx229.png"/>
 </p>
 <p>
-    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/Fantety/GDBLE/release.yml">
-    <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/Fantety/GDBLE">
-    <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/Fantety/GDBLE">
-    <img alt="GitHub License" src="https://img.shields.io/github/license/Fantety/GDBLE">
+    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/liuv/GDBLE/release.yml">
+    <img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/liuv/GDBLE">
+    <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/liuv/GDBLE">
+    <img alt="GitHub License" src="https://img.shields.io/github/license/liuv/GDBLE">
   </p>
   <p><i>一个为 Godot 4 开发的现代化低功耗蓝牙（BLE）插件</i></p>
   <p>
@@ -77,9 +77,12 @@ GDBLE 是一个为 Godot 4 设计的蓝牙低功耗（BLE）插件，使用 Rust
 | Windows | ✅   | Windows 10+ |
 | macOS   | ✅   | macOS 10.15+ |
 | Android | ✅   | Android 5.0+ (API 21+) |
+| iOS     | ✅   | iOS 13.0+ |
 | Linux   | 🚧  | 开发中         |
 
 > 💡 **Android 用户**: 请查看 [Android 构建指南](ANDROID_BUILD.md) 了解详细的配置和使用说明。
+
+> ⚠️ **iOS 用户**: iOS 平台需要配置 `Info.plist` 权限描述，详见下文。
 > 
 > ⚠️ **注意**: Android ARMv7 (32位) 架构暂不支持，请使用 ARM64 或 x86_64 架构。
 
@@ -95,7 +98,7 @@ GDBLE 是一个为 Godot 4 设计的蓝牙低功耗（BLE）插件，使用 Rust
 
 ### 方法 2: 手动安装
 
-1. 从 [Releases](https://github.com/Fantety/GodotBLE/releases) 下载最新版本
+1. 从 [Releases](https://github.com/liuv/GDBLE/releases) 下载最新版本
 2. 解压到你的 Godot 项目的 `addons` 文件夹
 3. 确保文件结构如下：
 
@@ -108,18 +111,24 @@ your_project/
 │       └── gdble.dll (Windows) 或 libgdble.dylib (macOS)
 ```
 
-**Android 平台**:
+**移动平台 (Android/iOS)**:
 ```
 your_project/
 ├── addons/
 │   └── gdble/
 │       ├── gdble.gdextension
-│       └── libgdble.so (ARM64 或 ARMv7)
+│       ├── libgdble.so (Android ARM64/x86_64)
+│       └── libgdble.dylib (iOS ARM64)
 ├── res/
 │   └── android/
 │       ├── AndroidManifest.xml
 │       └── gradle.properties
 ```
+
+> ⚠️ **iOS 注意事项**: 
+> - 导出 iOS 项目后，需在 Xcode 的 `Info.plist` 中添加以下权限描述：
+>   - `NSBluetoothAlwaysUsageDescription`: "我们需要使用蓝牙连接您的设备"
+>   - `NSBluetoothPeripheralUsageDescription`: "我们需要使用蓝牙连接您的设备"
 
 > ⚠️ **Android 注意事项**: 
 > - 需要配置 AndroidManifest.xml 和 gradle.properties
@@ -815,8 +824,8 @@ func _on_services_discovered(services: Array):
 
 欢迎贡献代码、报告问题或提出建议！
 
-- 报告问题: [GitHub Issues](https://github.com/Fantety/GodotBLE/issues)
-- 提交代码: [Pull Requests](https://github.com/Fantety/GodotBLE/pulls)
+- 报告问题: [GitHub Issues](https://github.com/liuv/GDBLE/issues)
+- 提交代码: [Pull Requests](https://github.com/liuv/GDBLE/pulls)
 
 ---
 
@@ -836,8 +845,8 @@ func _on_services_discovered(services: Array):
 
 ## 联系方式
 
-- GitHub: [@Fantety](https://github.com/Fantety)
-- 项目主页: [GodotBLE](https://github.com/Fantety/GodotBLE)
+- GitHub: [@liuv](https://github.com/liuv)
+- 项目主页: [GDBLE](https://github.com/liuv/GDBLE)
 
 ---
 

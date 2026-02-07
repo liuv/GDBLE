@@ -63,8 +63,13 @@ build_target() {
 }
 
 # Build for all platforms
-echo -e "\n${YELLOW}Building for Windows (x86_64)...${NC}"
-build_target "x86_64-pc-windows-msvc" "windows" "x86_64" "gdble.dll"
+if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OSTYPE" == "win32" ]]; then
+    echo -e "\n${YELLOW}Building for Windows (x86_64)...${NC}"
+    build_target "x86_64-pc-windows-msvc" "windows" "x86_64" "gdble.dll"
+else
+    echo -e "\n${YELLOW}Skipping Windows build on non-Windows platform.${NC}"
+    echo -e "${YELLOW}To cross-compile for Windows on Mac, consider using cargo-xwin.${NC}"
+fi
 
 echo -e "\n${YELLOW}Building for macOS (x86_64)...${NC}"
 build_target "x86_64-apple-darwin" "macos" "x86_64" "libgdble.dylib"
@@ -74,15 +79,25 @@ build_target "aarch64-apple-darwin" "macos" "arm64" "libgdble.dylib"
 
 echo -e "\n${YELLOW}Building for Android (ARM64)...${NC}"
 if [ -z "$ANDROID_NDK_HOME" ]; then
-    echo -e "${RED}ANDROID_NDK_HOME not set. Skipping Android builds.${NC}"
-    echo "Set ANDROID_NDK_HOME to build for Android."
+    export ANDROID_NDK_HOME="/Users/linden/Library/Android/sdk/ndk/29.0.14206865"
+    echo -e "${YELLOW}Using default NDK path: $ANDROID_NDK_HOME${NC}"
+fi
+
+if [ ! -d "$ANDROID_NDK_HOME" ]; then
+    echo -e "${RED}Android NDK not found at $ANDROID_NDK_HOME. Skipping Android builds.${NC}"
 else
     export ANDROID_NDK=$ANDROID_NDK_HOME
     build_target "aarch64-linux-android" "android" "arm64" "libgdble.so"
-    
+
     echo -e "\n${YELLOW}Building for Android (x86_64)...${NC}"
     build_target "x86_64-linux-android" "android" "x86_64" "libgdble.so"
 fi
+
+echo -e "\n${YELLOW}Building for iOS (ARM64)...${NC}"
+build_target "aarch64-apple-ios" "ios" "arm64" "libgdble.dylib"
+
+echo -e "\n${YELLOW}Building for iOS Simulator (ARM64)...${NC}"
+build_target "aarch64-apple-ios-sim" "ios" "arm64-sim" "libgdble.dylib"
 
 echo -e "\n${GREEN}====================${NC}"
 echo -e "${GREEN}Build complete!${NC}"
